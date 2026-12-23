@@ -3,16 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hydra.cx</title>
+<title>hydra.cx — 構築中</title>
+<meta name="description" content="hydra.cx は構築中です。">
 <style>
-body { font-family: sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; }
-main { text-align: center; }
-h1 { font-size: 2rem; font-weight: normal; letter-spacing: .2em; }
+  :root {
+    color-scheme: dark;
+    --bg: #070b14;
+    --card: rgba(255, 255, 255, .06);
+    --border: rgba(255, 255, 255, .14);
+    --text: #f4f7fb;
+    --muted: #9fb0c3;
+    --accent: #6ee7c8;
+    --accent2: #7aa2ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(60rem 40rem at 15% 10%, rgba(122, 162, 255, .28), transparent 60%),
+      radial-gradient(50rem 36rem at 85% 90%, rgba(110, 231, 200, .20), transparent 60%),
+      var(--bg);
+    overflow: hidden;
+  }
+  main {
+    width: min(560px, 100%);
+    text-align: center;
+    padding: 56px 40px 48px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+  }
+  .domain {
+    margin: 0 0 18px;
+    font-size: .95rem;
+    letter-spacing: .35em;
+    text-transform: lowercase;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 9vw, 4.2rem);
+    font-weight: 650;
+    letter-spacing: .18em;
+    text-indent: .18em;
+    background: linear-gradient(90deg, var(--text), var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .line {
+    width: 72px;
+    height: 3px;
+    margin: 28px auto 24px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  p.lead {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 1rem;
+  }
+  .status {
+    margin-top: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: .9rem;
+    letter-spacing: .08em;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(110, 231, 200, .55);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(110, 231, 200, .55); }
+    70% { box-shadow: 0 0 0 12px rgba(110, 231, 200, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(110, 231, 200, 0); }
+  }
+  footer {
+    margin-top: 40px;
+    color: rgba(159, 176, 195, .75);
+    font-size: .82rem;
+    letter-spacing: .12em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot { animation: none; }
+  }
 </style>
 </head>
 <body>
 <main>
-<h1>構築中</h1>
+  <p class="domain">hydra.cx</p>
+  <h1>構築中</h1>
+  <div class="line" aria-hidden="true"></div>
+  <p class="lead">ここにたどり着いたあなたは只者ではないですね。<br>また明日来てね。</p>
+  <div class="status"><span class="dot" aria-hidden="true"></span><span id="message">静かに準備中</span></div>
+  <footer>since 2000</footer>
 </main>
+<script>
+  const hour = new Date().getHours();
+  const message =
+    hour < 5  ? "夜更かし中" :
+    hour < 11 ? "おはようございます" :
+    hour < 17 ? "静かに準備中" :
+    hour < 22 ? "こんばんは" :
+                "そろそろおやすみなさい";
+  document.getElementById("message").textContent = message;
+</script>
 </body>
 </html>
